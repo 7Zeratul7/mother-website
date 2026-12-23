@@ -13,7 +13,7 @@
 window.GITHUB_USER = "7Zeratul7";
 
 // Repositories that should never get a tile.
-window.HIDDEN = ["mother-website"];
+window.HIDDEN = ["mother-website", "Apotheek-Mark"];
 
 window.SITES = [
   { repo: "tradetrainer", name: "Trade Trainer", group: "learn", bg: "#0e1116", fg: "#f2a93b", shot: "tradetrainer.webp",
@@ -48,8 +48,5 @@ window.SITES = [
     en: "Track fill-ups, fuel use and cost per kilometre." },
   { repo: "trainingslog", name: "Trainingslog", group: "body", bg: "#0f0f0f", fg: "#ff7a1f", shot: "trainingslog.webp",
     nl: "Schema, sets en gewichten van elke krachttraining.",
-    en: "Plan, sets and weights for every strength workout." },
-  { repo: "Apotheek-Mark", name: "Apotheek", group: "body", bg: "#d4eadf", fg: "#07513e", shot: "Apotheek-Mark.svg",
-    nl: "De huisapotheek op één plek: wat er in huis is en waarvoor.",
-    en: "The home medicine cabinet in one place: what is there and what it is for." }
+    en: "Plan, sets and weights for every strength workout." }
 ];
