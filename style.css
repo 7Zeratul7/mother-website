@@ -1,0 +1,56 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+:root { --ground: #d9dde6; --ink: #15171c; --gap: clamp(10px, 1.4vw, 20px); }
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--ground); color: var(--ink);
+  font: 400 17px/1.4 "Bricolage Grotesque", system-ui, sans-serif;
+  max-width: 1480px; margin-inline: auto;
+  padding: clamp(18px, 3vw, 44px) clamp(14px, 3vw, 44px) 64px;
+}
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+h1 { font-size: clamp(2.7rem, 9vw, 8rem); font-weight: 800; font-stretch: 78%; line-height: .9; letter-spacing: -.025em; text-wrap: balance; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; min-height: 44px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.lang { display: flex; flex: none; }
+.lang button { min-width: 44px; font-weight: 600; opacity: .7; }
+.lang [aria-pressed="true"] { opacity: 1; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: clamp(20px, 3vw, 40px) 0 clamp(14px, 1.6vw, 22px); }
+.filters button { padding: 0 16px; border-radius: 10px; font-weight: 600; }
+.filters button:hover { background: #c7ccd8; }
+.filters [aria-pressed="true"], .filters [aria-pressed="true"]:hover { background: var(--ink); color: #fff; }
+
+.tiles { list-style: none; padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(3, 1fr); }
+.tiles a {
+  height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 18px; background: var(--bg); color: var(--fg); text-decoration: none;
+}
+.text { padding: 22px 24px 20px; flex: 1; }
+h2 { font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 750; font-stretch: 84%; line-height: 1; letter-spacing: -.015em; }
+.text p { margin-top: 8px; max-width: 38ch; }
+.shot { margin: 0 0 0 24px; aspect-ratio: 11 / 6.6; overflow: hidden; border-top-left-radius: 12px; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .35s cubic-bezier(.2, .7, .2, 1); transform-origin: 0 0; }
+.shot.letter { display: grid; place-items: center; background: var(--fg); color: var(--bg); font-size: 7rem; font-weight: 800; }
+@media (hover: hover) { .tiles a:hover img { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }
+
+@media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+/* Phones: short rows, so every site is a small scroll away. */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .tiles { grid-template-columns: 1fr; }
+  .tiles a { flex-direction: row; min-height: 124px; }
+  .text { padding: 16px 14px 16px 18px; }
+  .text p { font-size: .95rem; line-height: 1.3; margin-top: 6px; }
+  .shot { flex: 0 0 32%; margin: 18px 0 0; aspect-ratio: auto; position: relative; }
+  .shot img { position: absolute; inset: 0; }
+  .shot.letter { font-size: 3.5rem; }
+  .filters button { padding: 0 12px; }
+}
